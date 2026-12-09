@@ -24,5 +24,6 @@ export default sidebar({
     },
   ],
   "/cs-basics/": "structure",
-  "/backend-development/": "structure"
+  "/backend-development/": "structure",
+  "/ai/": "structure",
 });

@@ -4,7 +4,7 @@ export default navbar([
   "/",
   "/cs-basics/",
   "/backend-development/",
-
+  "/ai/",
   // "/demo/",
   {
     text: "指南",
