@@ -133,7 +133,7 @@ export default hopeTheme({
     components: {
       components: ["Badge", "VPCard"],
     },
-
+    activeHeaderLinks: false,
     icon: {
       prefix: "fa6-solid:",
     },
