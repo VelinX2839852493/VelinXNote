@@ -2,9 +2,10 @@ import { navbar } from "vuepress-theme-hope";
 
 export default navbar([
   "/",
-  "/01_cs-basics/",
-  "/portfolio",
-  "/demo/",
+  "/cs-basics/",
+  "/backend-development/",
+
+  // "/demo/",
   {
     text: "指南",
     icon: "lightbulb",
