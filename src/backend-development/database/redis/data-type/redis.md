@@ -1,6 +1,6 @@
 ---
 title: redis数据类型
-icon: lock
+icon: layer-group
 tag:
   - 数据库
 ---

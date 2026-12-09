@@ -1,6 +1,6 @@
 ---
 title: ai
-icon: laptop-code
+icon: brain
 ---
 
 <Catalog />

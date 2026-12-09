@@ -1,6 +1,6 @@
 ---
 title: agent
-icon: laptop-code
+icon: robot
 ---
 
 <Catalog />

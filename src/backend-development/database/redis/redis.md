@@ -1,6 +1,6 @@
 ---
 title: redis基础认知
-icon: lock
+icon: memory
 tag:
   - 数据库
 ---

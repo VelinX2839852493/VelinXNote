@@ -1,6 +1,6 @@
 ---
 title: Java
-icon: laptop-code
+icon: mug-hot
 ---
 
 <Catalog />

@@ -1,6 +1,6 @@
 ---
 title: 操作系统概述
-icon: lock
+icon: gears
 tag:
   - 操作系统
 ---

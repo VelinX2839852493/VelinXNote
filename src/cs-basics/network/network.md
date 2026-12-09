@@ -1,6 +1,6 @@
 ---
 title: 计算机网络
-icon: lock
+icon: globe
 tag:
   - 操作系统
 ---
