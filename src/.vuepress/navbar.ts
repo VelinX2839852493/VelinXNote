@@ -12,6 +12,11 @@ export default navbar([
     prefix: "/guide/",
     children: [
       {
+        text: "个人经历",
+        icon: "id-card",
+        link: "experience/",
+      },
+      {
         text: "Bar",
         icon: "lightbulb",
         prefix: "bar/",

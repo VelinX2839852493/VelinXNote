@@ -23,6 +23,7 @@ export default sidebar({
       link: "https://ecosystem.vuejs.press/zh/plugins/markdown/revealjs/demo.html",
     },
   ],
+  "/guide/experience/": "structure",
   "/cs-basics/": "structure",
   "/backend-development/": "structure",
   "/ai/": "structure",
