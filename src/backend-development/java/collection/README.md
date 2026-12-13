@@ -9,14 +9,18 @@ icon: boxes-stacked
 ### ✨集合顶层架构全景（`Collection` 与 `Map` 双支体系）
 （`Iterable` → `Collection` 单列集合 `List` / `Set` / `Queue` vs `Map` 双列键值对体系、各容器时间与空间复杂度选型总览）
 
-Java 内存里装批量数据的标准工具箱，整体分成两大派系：**`Collection`** 是“一个萝卜一个坑”的单列容器（下分有序可重复的 `List`、自动去重的 `Set`、排队进出的 `Queue`）；**`Map`** 是“按钥匙找柜子（`Key -> Value`）”的双列字典容器。学集合的核心就是搞清什么业务场景该拿哪个盒子装最高效。
+Java 内存里装批量数据的标准工具箱，整体分成两大派系（大包）：
+**`Collection`** 是“一个萝卜一个坑”的单列容器（下分有序可重复的 `List`、自动去重的 `Set`、排队进出的 `Queue`）；
+**`Map`** 是“按钥匙找柜子（`Key -> Value`）”的双列字典容器。
+学集合的核心就是搞清什么业务场景该拿哪个盒子装最高效。
 
-### ✨迭代器模式与 `fail-fast` / `fail-safe` 机制
+
+### X ✨迭代器模式与 `fail-fast` / `fail-safe` 机制
 （`Iterator`、增强 `for` 循环底层、`modCount` 版本校验抛 `ConcurrentModificationException` 原理与遍历期安全删除规范）
 
 专门防范**“一边遍历集合，一边直接调用 `list.remove()` 删元素”**引发下标错乱漏删或直接炸崩溃的保护机制。普通集合内部记了一个修改次数计数器 `modCount`，增强 `for` 遍历时一旦发现你在外部偷改了集合结构，立刻抛异常报错止损（**`fail-fast` 快速失败**）；要想在遍历中安全删元素，必须用 **`iterator.remove()`** 或 JDK 8 的 **`list.removeIf(...)`**。
 
-### ✨元素排序契约：`Comparable` 与 `Comparator`
+### X✨元素排序契约：`Comparable` 与 `Comparator`
 （内部自然排序 `compareTo` vs 外部定制排序策略 `compare`、Lambda 链式多字段排序 `Comparator.comparing`）
 
 告诉集合“两个对象谁排前面、谁排后面”的两种比大小规则：**`Comparable`** 是让实体类自己实现接口定死一套默认排法（比如商品默认按 ID 排）；**`Comparator`** 是临时塞给 `sort()` 或 `TreeMap` 的外部裁判（比如这次按价格升序、下次按销量降序），互不侵入原类代码。
@@ -27,12 +31,15 @@ Java 内存里装批量数据的标准工具箱，整体分成两大派系：**`
 ### ✨`ArrayList` 底层源码与动态扩容机制
 （`Object[]` 动态数组、无参构造懒加载首次添加分配 `10` 容量、1.5 倍位运算扩容 `old + (old >> 1)` 与 `Arrays.copyOf` 内存搬迁）
 
-日常写业务 95% 场景都在用的主力列表。本质就是一块**连续内存数组**：按索引查改快到极致（$O(1)$），但数组容量塞满后会自动触发 **1.5 倍扩容**（申请一块 1.5 倍大的新数组，把老数据整块搬过去）；因此如果事先知道大概要装 1000 条数据，创建时直接传初始容量 `new ArrayList<>(1024)` 能省掉好几次扩容搬家的性能浪费。
+日常写业务 95% 场景都在用的主力列表。本质就是一块**连续内存数组**
+
+按索引查改快到极致（$O(1)$），但数组容量塞满后会自动触发 **1.5 倍扩容**（申请一块 1.5 倍大的新数组，把老数据整块搬过去）；因此如果事先知道大概要装 1000 条数据，创建时直接传初始容量 `new ArrayList<>(1024)` 能省掉好几次扩容搬家的性能浪费。
 
 ### ✨`ArrayList` vs `LinkedList` 深度对比与工程选型
 （连续内存随机访问 $O(1)$ 与 CPU 缓存行预读优势 vs 双向链表 `Node` 前后指针额外内存开销与寻址慢痛点）
 
-面试常考对比、实战结论极度鲜明的一对：**几乎所有业务列表无脑首选 `ArrayList`**。很多人误以为 `LinkedList`（双向链表）增删一定更快，其实链表想在中间插删得先花 $O(n)$ 挨个摸过去找位置，而且每个节点多包两个前后指针巨费内存、对 CPU 缓存极不友好；哪怕要做栈或队列，官方也推荐用 `ArrayDeque` 替代 `LinkedList`。
+面试常考对比、实战结论极度鲜明的一对：
+**几乎所有业务列表无脑首选 `ArrayList`**。很多人误以为 `LinkedList`（双向链表）增删一定更快，其实链表想在中间插删得先花 $O(n)$ 挨个摸过去找位置，而且每个节点多包两个前后指针巨费内存、对 CPU 缓存极不友好；哪怕要做栈或队列，官方也推荐用 `ArrayDeque` 替代 `LinkedList`。
 
 ### X 传统线程安全列表与写时复制衔接
 （遗留类 `Vector` 与 `Collections.synchronizedList` 全局粗粒度锁淘汰原因、读多写少场景衔接并发篇 `CopyOnWriteArrayList`）
@@ -101,12 +108,12 @@ JDK 源码最经典的“偷懒复用”：`Set` 家族自己根本没重写一�
 
 ## 六. 集合工具类与高频生产避坑（日常编码防踩雷清单）
 
-### ✨集合与数组互转及工具类大坑（`Arrays.asList` 等）
+### X✨集合与数组互转及工具类大坑（`Arrays.asList` 等）
 （`Arrays.asList` 返回固定大小内部类调 `add/remove` 直接抛 `UnsupportedOperationException` 且修改与原数组互相污染、`Collections.emptyList()` 与 JDK 9+ `List.of` 不可变集合规范）
 
 新手最容易在线上炸异常的伪集合陷阱：**`Arrays.asList(...)` 返回的并不是真正的 `java.util.ArrayList`**，而是一个长度锁死的数组视图外壳——一旦往里 `add` 新元素当场报错崩溃！如果真想要可增删的列表，必须外面再包一层 `new ArrayList<>(Arrays.asList(...))`。
 
-### ✨集合开发高频生产避坑清单
+### X ✨集合开发高频生产避坑清单
 （`subList` 强引用原大列表致 OOM、可变对象做 `HashMap` Key 改字段后彻底失联、批量装大数据未预估初始容量 `(int)(expectedSize / 0.75F + 1)`、`Collectors.toMap` 遇到重复 Key 或 `null` Value 直接抛异常崩溃）
 
 上线前必查的四大隐蔽血泪坑：特别是用 Stream 的 **`Collectors.toMap()` 把列表转 Map 时**——第一，如果不传第三个冲突合并函数 `(v1, v2) -> v2`，一旦数据库查出两条重复 Key 直接炸 `IllegalStateException`；第二，它的底层不准 Value 为 `null`，只要有一个字段是 `null` 就当场炸空指针 `NPE`！
