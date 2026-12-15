@@ -4,6 +4,12 @@ icon: microchip
 ---
 Java代码怎么编译的过程。
 
+
+
+![](https://i-blog.csdnimg.cn/direct/ee393c1424d14875a0dd8d8d88fd48ff.png)
+
+
+
 ## 一. JVM 体系全景与类加载子系统（`.class` 文件是怎么进内存的）
 
 ### X HotSpot 整体架构与跨平台原理（字节码、解释执行与 JIT 即时编译）
