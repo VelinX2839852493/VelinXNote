@@ -3,4 +3,5 @@ title: agent
 icon: robot
 ---
 
-<Catalog />
+agent
+

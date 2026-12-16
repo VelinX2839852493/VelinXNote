@@ -1,6 +1,6 @@
 ---
-title: ai
+title: AI
 icon: brain
 ---
 
-<Catalog />
+
