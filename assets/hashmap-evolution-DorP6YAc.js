@@ -1,0 +1,50 @@
+import{a as e,d as t,i as n}from"./app-BUIo9wh_.js";import{t as r}from"./plugin-vue_export-helper-BDNMzG2s.js";var i=JSON.parse(`{"path":"/backend-development/java/collection/hashmap-evolution.html","title":"HashMap 底层数据结构演进（JDK 7 vs JDK 8）","lang":"zh-CN","frontmatter":{"title":"HashMap 底层数据结构演进（JDK 7 vs JDK 8）","icon":"sitemap","tag":["Java","集合框架"],"description":"环形死链 什么是环形死链？ 怎么形成的？ JDK 7 HashMap 在多线程并发扩容时，由于线程执行顺序具有不确定性，头插法反转链表可能导致其他线程读取到被修改的 next 引用，重复迁移节点，最终形成环形死链。这个问题属于多线程并发中的竞态条件（Race Condition），可能非常难以复现。 对象共享：两个线程操作的是同一批节点对象。 头插反转...","head":[["script",{"type":"application/ld+json"},"{\\"@context\\":\\"https://schema.org\\",\\"@type\\":\\"Article\\",\\"headline\\":\\"HashMap 底层数据结构演进（JDK 7 vs JDK 8）\\",\\"image\\":[\\"\\"],\\"dateModified\\":\\"2026-12-15T09:30:03.000Z\\",\\"author\\":[{\\"@type\\":\\"Person\\",\\"name\\":\\"Mr.Hope\\",\\"url\\":\\"https://mister-hope.com\\"}]}"],["meta",{"property":"og:url","content":"https://vuepress-theme-hope-docs-demo.netlify.app/VelinXNote/backend-development/java/collection/hashmap-evolution.html"}],["meta",{"property":"og:site_name","content":"VelinXNote"}],["meta",{"property":"og:title","content":"HashMap 底层数据结构演进（JDK 7 vs JDK 8）"}],["meta",{"property":"og:description","content":"环形死链 什么是环形死链？ 怎么形成的？ JDK 7 HashMap 在多线程并发扩容时，由于线程执行顺序具有不确定性，头插法反转链表可能导致其他线程读取到被修改的 next 引用，重复迁移节点，最终形成环形死链。这个问题属于多线程并发中的竞态条件（Race Condition），可能非常难以复现。 对象共享：两个线程操作的是同一批节点对象。 头插反转..."}],["meta",{"property":"og:type","content":"article"}],["meta",{"property":"og:locale","content":"zh-CN"}],["meta",{"property":"og:updated_time","content":"2026-12-15T09:30:03.000Z"}],["meta",{"property":"article:tag","content":"集合框架"}],["meta",{"property":"article:tag","content":"Java"}],["meta",{"property":"article:modified_time","content":"2026-12-15T09:30:03.000Z"}]]},"git":{"createdTime":1797327003000,"updatedTime":1797327003000,"contributors":[{"name":"VelinX","username":"VelinX","email":"2839852493@qq.com","commits":1,"url":"https://github.com/VelinX"}]},"readingTime":{"minutes":2.32,"words":697},"filePathRelative":"backend-development/java/collection/hashmap-evolution.md","autoDesc":true}`),a={name:`hashmap-evolution.md`};function o(r,i,a,o,s,c){return t(),n(`div`,null,[...i[0]||=[e(`<h2 id="环形死链" tabindex="-1"><a class="header-anchor" href="#环形死链"><span>环形死链</span></a></h2><h3 id="什么是环形死链" tabindex="-1"><a class="header-anchor" href="#什么是环形死链"><span>什么是环形死链？</span></a></h3><div class="language- line-numbers-mode" data-highlighter="shiki" data-ext="" style="--shiki-light:#383A42;--shiki-dark:#abb2bf;--shiki-light-bg:#FAFAFA;--shiki-dark-bg:#282c34;"><pre class="shiki shiki-themes one-light one-dark-pro vp-code"><code class="language-"><span class="line"><span>A → B → C</span></span>
+<span class="line"><span>    ↑   │</span></span>
+<span class="line"><span>    └───┘</span></span></code></pre><div class="line-numbers" aria-hidden="true" style="counter-reset:line-number 0;"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><h3 id="怎么形成的" tabindex="-1"><a class="header-anchor" href="#怎么形成的"><span>怎么形成的？</span></a></h3><p>JDK 7 HashMap 在多线程并发扩容时，由于线程执行顺序具有不确定性，头插法反转链表可能导致其他线程读取到被修改的 next 引用，重复迁移节点，最终形成环形死链。这个问题属于多线程并发中的<strong>竞态条件（Race Condition）</strong>，可能非常难以复现。</p><ol><li><strong>对象共享</strong>：两个线程操作的是同一批节点对象。</li><li><strong>头插反转</strong>：T2 扩容时将原来的 <code>A → B</code> 改成了 <code>B → A</code>。</li><li><strong>旧信息与新引用混用</strong>：T1 记得 A 后面是 B，却又读到 B 后面是 A，最终将两个节点连接成环。</li></ol><h4 id="形成过程" tabindex="-1"><a class="header-anchor" href="#形成过程"><span>形成过程：</span></a></h4><p>JDK 7 使用头插法迁移。</p><div class="language- line-numbers-mode" data-highlighter="shiki" data-ext="" style="--shiki-light:#383A42;--shiki-dark:#abb2bf;--shiki-light-bg:#FAFAFA;--shiki-dark-bg:#282c34;"><pre class="shiki shiki-themes one-light one-dark-pro vp-code"><code class="language-"><span class="line"><span>旧数组</span></span>
+<span class="line"><span>[0]</span></span>
+<span class="line"><span>[1] → A → B → null</span></span>
+<span class="line"><span>[2]</span></span>
+<span class="line"><span>[3]</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>扩容：</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>先拿出 A，放入新数组</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>[1] → A → null</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>再拿出 B，插入到 A 前面</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>[1] → B → A → null</span></span></code></pre><div class="line-numbers" aria-hidden="true" style="counter-reset:line-number 0;"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><p><strong>扩容过程中，JDK 7 直接修改了原有节点的 next 属性。</strong><br> 它没有重新创建 A 和 B 对象。</p><p>当<strong>两个线程同时扩容</strong>：</p><p>假设现在有两个线程 T1、T2，同时对同一个 HashMap 进行扩容。<br> 它们各自创建了新数组，但是操作的是同一个 A 对象和 B 对象。</p><div class="language- line-numbers-mode" data-highlighter="shiki" data-ext="" style="--shiki-light:#383A42;--shiki-dark:#abb2bf;--shiki-light-bg:#FAFAFA;--shiki-dark-bg:#282c34;"><pre class="shiki shiki-themes one-light one-dark-pro vp-code"><code class="language-"><span class="line"><span>原数组 → A → B → null</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>H1 → null</span></span>
+<span class="line"><span>H2 → null</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>T2头插</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>H1 → null</span></span>
+<span class="line"><span>H2 → A → null</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>B → null</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>T1头插</span></span>
+<span class="line"><span>H1 ──┐</span></span>
+<span class="line"><span>     ├──→ A → null</span></span>
+<span class="line"><span>H2 ──┘</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>B → null</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>T2头插</span></span>
+<span class="line"><span>head1 ──────→ A → null</span></span>
+<span class="line"><span>              ↑</span></span>
+<span class="line"><span>head2 ──→ B ──┘</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>T1头插如果多线程下，</span></span>
+<span class="line"><span>读取到的是修改过b.next之前的null，则无事发生</span></span>
+<span class="line"><span>读取到的是修改过b.next之后的a</span></span>
+<span class="line"><span>head1 ──┐</span></span>
+<span class="line"><span>        ├──→ B → A → null</span></span>
+<span class="line"><span>head2 ──┘</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>认为走a则他a插入前面导致循环</span></span>
+<span class="line"><span>T2头插</span></span>
+<span class="line"><span>head1 → A ⇄ B ← head2</span></span></code></pre><div class="line-numbers" aria-hidden="true" style="counter-reset:line-number 0;"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><h5 id="两个线程是在同一个对象上面操作的吗" tabindex="-1"><a class="header-anchor" href="#两个线程是在同一个对象上面操作的吗"><span>两个线程是在同一个对象上面操作的吗？</span></a></h5><p>是的</p><h5 id="我这个扩容应该是新建数组吧-是因为他是引用所以修改的是本身的原因吗" tabindex="-1"><a class="header-anchor" href="#我这个扩容应该是新建数组吧-是因为他是引用所以修改的是本身的原因吗"><span>我这个扩容应该是新建数组吧，是因为他是引用所以修改的是本身的原因吗？</span></a></h5><p>是的</p><h5 id="他怎么判断需要停止的-而不是到a后他再去b然后循环了" tabindex="-1"><a class="header-anchor" href="#他怎么判断需要停止的-而不是到a后他再去b然后循环了"><span>他怎么判断需要停止的，而不是到a后他再去b然后循环了？</span></a></h5><p>如果null就停止了，但是上面可以知道如果他循环可能出现一个线程死循环情况：</p><p>当三个线程运行的适合，两个线程先产生了死链，那我第三个进去直接死循环了。</p><p>JDK 7 并发扩容产生的环形死链可能导致两种情况。</p><ul><li><strong>扩容结束后死循环</strong>：扩容线程成功退出，但留下了环形链表，后续 <code>get()</code> 查询时陷入死循环。</li><li><strong>扩容过程中死循环</strong>：其他线程已经造成环形链表，仍在迁移的线程一直读取不到 null，自身陷入死循环。</li></ul>`,22)]])}var s=r(a,[[`render`,o]]);export{i as _pageData,s as default};
