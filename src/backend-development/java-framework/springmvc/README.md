@@ -5,6 +5,7 @@ tag:
   - Java 框架
   - Spring MVC
 ---
+**Spring MVC 是 Spring 提供的 Web 开发框架，主要负责接收 HTTP 请求和返回响应。**
 
 ## 一. 核心架构与组件全景（Web 请求路由引擎）
 

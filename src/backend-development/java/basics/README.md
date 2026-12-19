@@ -202,13 +202,13 @@ Java 对操作系统非阻塞 I/O 与多路复用机制的标准封装：双向�
 
 Java分成不同版本，不同版本又不同特性。
 
-### X JDK 8 函数式编程
-（Lambda 表达式底层实现、四大核心函数式接口、方法引用）
+### X [JDK 8 函数式编程](./functional-programming.md)（Lambda 表达式底层实现、四大核心函数式接口、方法引用）
 
 允许把“一段处理逻辑（函数）”像普通数据一样作为参数传递给方法（**Lambda 表达式** `x -> x + 1`），配合 `Predicate`（断言）、`Function`（转换）、`Consumer`（消费）、`Supplier`（供给）四大内置接口，彻底消灭旧时代冗长的匿名内部类样板代码。
 
-### X✨Stream 流式计算与 `Optional`
+### X✨[Stream 流式计算与 `Optional`](./stream-optional.md)
 （中间操作与终止操作、惰性求值、优雅链式判空防 `NPE`）
+Stream 是 Java 8 引入的**流式数据处理 API**，可以对集合等数据源进行过滤、转换、排序、分组、聚合等操作。
 
 Stream 是 Java 8 引入的。
 - **`Stream` 流**：把集合数据放上自动化流水线做链式加工（过滤 `filter` → 映射 `map` → 排序去重 → 分组收集 `collect`），代码高度直观且支持惰性求值。
